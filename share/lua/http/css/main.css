@@ -1,260 +1,409 @@
-root { 
-    display: block;
-}
-body{
-}
-#mainContainer{
-	text-align: center;
-	width: 800px;
-}
-#controlContainer{
-	width: 800px;
-}
-#libraryContainer{
-	width: 800px;
-	margin-top: 2px;
-}
-#libraryTree{
-	height: 300px;
-	overflow: auto;
-	white-space: nowrap;
-	text-align: left;
-}
-#viewContainer{
-	width: 800px;
-}
-#mediaViewer{
-	min-height: 500px;
-	background-color:#222;
-}
-#player{
-	top:0px;
-	height: 500px;
-	width: 500px;
-	background-color:#222;
-}
-#seekSlider{
-	width: 98%;
-	margin-left:5px;
-}
-#volumeSlider{
-	width: 100px;
-	display: inline-block;
-}
-#currentVolume{
-	display: inline-block;
-}
-#mediaTitle{
-	position: absolute;
-	top: 0px;
-	left: 10px;
-	width: 600px;
-	text-align: center;
-	padding: 5px;
-	overflow: auto;
-}
-#currentTime{
-	margin-top:-40px;
-	float: left;
-	text-align: left;
+/* Modern VLC Web Interface - Dark Glassmorphism Theme */
+/* Reset & Base */
+:root {
+  --bg-dark: #0f172a;
+  --bg-card: #1e293b;
+  --bg-hover: #334155;
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #22d3ee;
+  --glass-bg: rgba(30, 41, 59, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
 }
 
-#totalTime{
-	margin-top:-40px;
-	float: right;
-	text-align: right;
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-dark);
+  background: radial-gradient(circle at top right, #1e293b, #0f172a);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-#controlTable{
-	position:relative;
-	height: 150px;
-}
-#controlButtons{
-	position: absolute;
-	top: 80px;
-	left: 10px;
-	padding: 0;
-	margin: 0;
-	text-align: left;
+div.centered {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
-.buttonszone{
-	position:absolute;
-	width: 20px;
-	margin-left:-20px;
-	vertical-align:top;
-	padding:0px;
-	font-size:0px;
-	line-height:0px;
+#mainContainer {
+  width: 95%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Containers (Glassmorphism) */
+.ui-widget-content, #libraryContainer, #viewContainer, #controlTable {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  color: var(--text-main) !important;
+}
+
+/* Remove old rigid widths */
+#controlContainer, #libraryContainer, #viewContainer, #mediaViewer {
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+/* Control Bar Layout */
+#controlTable {
+  height: auto !important;
+  min-height: 140px;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Top Bar: Title & Art */
+#mediaTitle {
+  position: static;
+  width: 100%;
+  text-align: left;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: 170px; /* Space for Album Art */
+}
+
+#artszone {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 140px;
+  height: 140px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  z-index: 10;
+}
+
+#albumArt {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Seek Bar */
+#seekContainer {
+  position: static;
+  width: 100%;
+  margin-top: 10px;
+  padding-left: 170px; /* Align with title */
+  box-sizing: border-box;
+}
+
+#seekSlider {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-hover) !important;
+  border: none;
+  border-radius: 3px;
+  margin-bottom: 10px;
+}
+
+.ui-slider-range {
+  background: var(--primary) !important;
+  border-radius: 3px;
+}
+
+.ui-slider-handle {
+  background: var(--accent) !important;
+  border: 2px solid #fff !important;
+  width: 16px !important;
+  height: 16px !important;
+  top: -6px !important;
+  border-radius: 50%;
+  cursor: pointer;
+  outline: none;
+}
+
+#currentTime, #totalTime {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+  font-family: 'Roboto Mono', monospace;
+}
+
+/* Controls Row */
+#controlButtons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-left: 170px; /* Align with title */
+  margin-top: 15px;
+  list-style: none;
+}
+
+/* Modern Buttons */
+.button-modern {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.button-modern:hover {
+  background: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(99, 102, 241, 0.4);
+}
+
+.button-modern:active {
+  transform: scale(0.95);
+}
+
+#buttonPlay {
+  width: 64px;
+  height: 64px;
+  background: var(--primary);
+  font-size: 24px;
+}
+#buttonPlay:hover {
+  background: var(--primary-hover);
+}
+
+/* Play/Pause Handling via Icon Swap (handled in JS or CSS logic) */
+/* Assuming usage of classes .paused/.playing from logic */
+#buttonPlay.paused i::before {
+  content: "\f04b"; /* Play */
+  margin-left: 4px; /* Optical fix for play triangle */
+}
+#buttonPlay.playing i::before {
+  content: "\f04c"; /* Pause */
+  margin-left: 0;
+}
+#buttonPlay i {
+  /* Override direct class if needed, but relied on pseudo replacement mostly */
+}
+
+/* Secondary Buttons */
+#buttonszone2 {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+#buttonszone2 .button {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: 0.2s;
+  border: 1px solid transparent;
+}
+
+#buttonszone2 .button:hover {
+  background: var(--bg-hover);
+  color: var(--text-main);
+  border-color: var(--glass-border);
+}
+
+/* Volume */
+#volumesliderzone {
+  position: absolute;
+  bottom: 25px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  left: auto; /* reset old absolute */
+}
+
+#volumeSlider {
+  width: 100px;
+  height: 4px;
+  background: var(--bg-hover);
+  border-radius: 2px;
+}
+
+#currentVolume {
+  font-size: 0.8rem;
+  width: 30px;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+/* Library / Playlist */
+#libraryContainer {
+  display: none; /* hidden by default per logic */
 }
 
 #buttonszone1 {
-	top: 200px;
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  border-bottom: 1px solid var(--glass-border);
+  margin: 0;
+  list-style: none;
 }
 
-#buttonszone2 {
-	top: 20px;
+#buttonszone1 li {
+  padding: 8px 16px;
+  background: var(--bg-hover);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.2s;
 }
 
-.buttonszone li{
-	float:left;
-	clear:left;
-	font-size:0px;
+#buttonszone1 li:hover {
+  background: var(--primary);
 }
 
-.buttonszone li span{
-	float:left
+#libraryTree {
+  height: 400px;
+  overflow-y: auto;
+  padding: 10px;
+  color: var(--text-muted);
 }
 
-.buttonszone_active {
-	margin-top: 0px;
-	width: 120px;
-	margin-left:-122px;
-	font-size:10px;
-	line-height:16px;
+/* Tree Items */
+#libraryTree li {
+  padding: 8px;
+  border-bottom: 1px solid var(--glass-border);
+  transition: 0.2s;
 }
 
-.buttonszone_active li {
-	width:120px;
+#libraryTree li:hover {
+  background: var(--bg-hover);
+  color: var(--text-main);
+  padding-left: 12px;
 }
 
-
-#volumesliderzone{
-	position: absolute;
-	top: 105px;
-	left: 410px;
-	width: 210px;
+#libraryTree a {
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.95rem;
 }
 
-#volumeSlider{
-	width: 208px;
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
-#libraryTree ul li a {
-	border:none;
+::-webkit-scrollbar-track {
+  background: transparent;
 }
-#artszone{
-	position: absolute;
-	top: 0px;
-	right: 10px;
-	width: 150px;
-	height: 150px;
-	vertical-align: top;
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 4px;
 }
-
-#seekContainer{
-	position:absolute;
-	left: 5px;
-	top: 55px;
-	width: 79%;
-	vertical-align: bottom;
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-main);
 }
 
-.button48{
-	width: 48px;
-	height: 48px;
-	margin: 5px 0px 5px 2px;
-	background: none;
-	border: none;
-	display: inline-block;
-	list-style: none;
-	float:left;
-	cursor: pointer;
-	background-image: url("../images/buttons.png");
-	background-repeat: no-repeat;
-}
-.button48:hover{
-	filter: alpha(opacity:0.5);
-	-ms-filter: "alpha(opacity=50)";
-	-khtml-opacity: 0.50;
-	-moz-opacity: 0.5;
-	filter: alpha(opacity=50);
-	opacity: 0.5;
+/* Footer */
+.footer {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin-top: 20px;
+  opacity: 0.6;
 }
 
-.button{
-	cursor: pointer;
-	display: inline-block;
-}
-#buttonOpen{
-	background-position: 0px 0px;
-}
-#buttonStop{
-	background-position: -576px 0px;
-}
-.playing {
-	background-position: -336px 0px;
-}
-.paused {
-	background-position: -384px 0px;
-}
-#buttonPrev{
-	background-position: -144px 0px;
-}
-#buttonNext{
-	background-position: -288px 0px;
-}
-#buttonFull{
-	background-position: -192px 0px;
-}
-#buttonSout{
-	background-position: -624px 0px;
-}
-#buttonEQ{
-	background-position: -48px 0px;
-}
-#window_browse ol{
-	list-style-type: none;
-}
-#window_browse ol li{
-	list-style-type: none;
-	float: left;
-	padding: 5px;
-}
-.system_icon{
-	width:80px;
-	text-align:center;
-	vertical-align:top;
-	display: inline-block;
-	cursor: pointer;
-	padding: 2px;
-	border: 1px solid #823D0A;
-	margin: 2px;
-	height: 92px;
-	background-color: #E1E1E1;
-	overflow: hidden;
-}
-#window_create_stream table tr td{
-	font-size: 11px;
+/* Video Player */
+#mediaViewer {
+  border-radius: 12px;
+  overflow: hidden;
+  background: black;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
 }
 
-#window_equalizer div div{
-	text-align: center;
-	font-size: 11px;
-	padding: 0px;
+video {
+  outline: none;
 }
 
-#window_equalizer {
-	height:80px !important ;
-}
+/* Hide JQuery UI things we don't need */
+.ui-icon { display: none !important; }
 
-.eqBand{
-	margin-bottom: 10px;
-	margin-top: 10px;
-	height: 400px;
-	font-size: 1.5em;
-}
-.footer{
-	margin-top: 30px;
-	text-align: center;
-	font-size: 11px;
-}
-
-div.centered{
-	margin-left: auto;
-	margin-right: auto;
-}
-
-.hidden{
-	visibility: hidden;
-	display: none;
+/* Responsive Mobile */
+@media (max-width: 768px) {
+  #controlTable {
+    padding: 10px;
+    padding-top: 80px; /* Space for art/title stacked */
+  }
+  
+  #artszone {
+    width: 60px;
+    height: 60px;
+    top: 10px;
+    left: 10px;
+  }
+  
+  #mediaTitle {
+    padding-left: 80px;
+    font-size: 1rem;
+  }
+  
+  #controlButtons {
+    padding-left: 0;
+    justify-content: center;
+  }
+  
+  #seekContainer {
+    padding-left: 0;
+  }
+  
+  #volumesliderzone {
+    display: none; /* Hide volume on mobile to save space */
+  }
+  
+  #buttonszone2 {
+    top: 10px;
+    right: 10px;
+  }
+  
+  .button-modern {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+  
+  #buttonPlay {
+    width: 50px;
+    height: 50px;
+  }
 }
